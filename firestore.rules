@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null && request.auth.token.email_verified == true; }
+    function myEmail() { return request.auth.token.email.lower(); }
+    function conviteOk(fid) { return exists(/databases/$(database)/documents/convites/$(myEmail())) && get(/databases/$(database)/documents/convites/$(myEmail())).data.familiaId == fid; }
+    function isMember(fid) { return signedIn() && request.auth.uid in get(/databases/$(database)/documents/familias/$(fid)).data.membros; }
+    match /usuarios/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+    match /convites/{email} {
+      allow read: if signedIn() && (myEmail() == email || isMember(resource.data.familiaId));
+      allow create, update: if signedIn() && isMember(request.resource.data.familiaId);
+      allow delete: if signedIn() && (myEmail() == email || isMember(resource.data.familiaId));
+    }
+    match /familias/{fid} {
+      allow read: if signedIn() && (request.auth.uid in resource.data.membros || conviteOk(fid));
+      allow create: if signedIn() && request.resource.data.dono == request.auth.uid && request.resource.data.membros == [request.auth.uid];
+      allow update: if (signedIn() && request.auth.uid in resource.data.membros && request.resource.data.dono == resource.data.dono)
+        || (signedIn() && conviteOk(fid)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['membros', 'membrosInfo'])
+            && request.resource.data.membros.hasAll(resource.data.membros));
+      allow delete: if signedIn() && resource.data.dono == request.auth.uid;
+      match /{col}/{docId} {
+        allow read, write: if isMember(fid);
+      }
+    }
+  }
+}

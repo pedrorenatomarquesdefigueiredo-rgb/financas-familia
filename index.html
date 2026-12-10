@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gestão Financeira Familiar</title>
+<meta name="theme-color" content="#0F5C5A">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- TELA DE LOGIN -->
+<section id="auth" class="auth hidden">
+  <div class="auth-card">
+    <img src="icon-192.png" alt="Logo Gestão Financeira Familiar" class="auth-logo">
+    <h1>Gestão Financeira Familiar</h1>
+    <p class="muted">Controle de entradas, saídas, contas e sonhos da família</p>
+    <form id="f-login">
+      <label>E-mail<input type="email" id="l-email" required autocomplete="username"></label>
+      <label>Senha<input type="password" id="l-pass" required autocomplete="current-password"></label>
+      <button class="btn primary" type="submit">Entrar</button>
+    </form>
+    <form id="f-signup" class="hidden">
+      <label>Nome<input type="text" id="s-name" required></label>
+      <label>E-mail<input type="email" id="s-email" required autocomplete="username"></label>
+      <label>Senha (mínimo 6)<input type="password" id="s-pass" minlength="6" required autocomplete="new-password"></label>
+      <button class="btn primary" type="submit">Criar meu usuário</button>
+    </form>
+    <form id="f-reset" class="hidden">
+      <label>E-mail cadastrado<input type="email" id="r-email" required></label>
+      <button class="btn primary" type="submit">Enviar link para nova senha</button>
+    </form>
+    <div class="auth-links">
+      <a href="#" data-auth="login">Entrar</a> ·
+      <a href="#" data-auth="signup">Criar usuário</a> ·
+      <a href="#" data-auth="reset">Esqueci minha senha</a>
+    </div>
+    <p id="auth-msg" class="msg"></p>
+  </div>
+</section>
+
+<!-- AGUARDANDO VERIFICAÇÃO / LIBERAÇÃO -->
+<section id="wait" class="auth hidden">
+  <div class="auth-card">
+    <img src="icon-192.png" alt="" class="auth-logo">
+    <h2>Quase lá</h2>
+    <p id="wait-msg"></p>
+    <button class="btn primary" id="btn-recheck">Já confirmei, entrar</button>
+    <button class="btn" id="btn-resend">Reenviar e-mail de confirmação</button>
+    <button class="btn ghost" id="btn-logout2">Sair</button>
+  </div>
+</section>
+
+<!-- APP -->
+<div id="app" class="hidden">
+  <header class="top">
+    <button id="menu-btn" class="icon-btn" aria-label="Menu">☰</button>
+    <img src="icon-192.png" alt="" class="top-logo">
+    <div class="brand"><strong>Gestão Financeira Familiar</strong><small id="fam-nome"></small></div>
+    <span class="spacer"></span>
+    <input type="month" id="mes" title="Mês">
+  </header>
+  <nav id="nav" class="nav">
+    <a data-view="painel">📊 Painel</a>
+    <a data-view="lancamentos">💸 Lançamentos</a>
+    <a data-view="pagar">🧾 Contas a pagar</a>
+    <a data-view="receber">💰 Contas a receber</a>
+    <a data-view="bancos">🏦 Bancos e cartões</a>
+    <a data-view="orcamento">🎯 Orçamento</a>
+    <a data-view="sonhos">🌱 Sonhos e metas</a>
+    <a data-view="dividas">📉 Dívidas e acordos</a>
+    <a data-view="relatorios">📈 Relatórios</a>
+    <a data-view="importar">⇅ Importar e exportar</a>
+    <a data-view="config">⚙️ Configurações</a>
+    <a id="nav-sair">🚪 Sair</a>
+  </nav>
+  <main id="main"></main>
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal hidden"><div class="modal-card"><div id="modal-body"></div></div></div>
+<div id="toast" class="toast hidden"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
